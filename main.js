@@ -1,7 +1,10 @@
 // Bassin Métré Pro — processus principal Electron
 'use strict';
-const { app, BrowserWindow, ipcMain, dialog, shell, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, Menu, Notification } = require('electron');
 const path = require('path');
+/* Banc d'essai (npm test) : données dans un dossier temporaire vide */
+const BANC = process.argv.includes('--banc-essai');
+if (BANC) app.setPath('userData', path.join(require('os').tmpdir(), 'bassin-metre-pro-banc-' + process.pid));
 const fs = require('fs');
 const os = require('os');
 
@@ -16,7 +19,7 @@ function lireJSON(f, def) { try { return JSON.parse(fs.readFileSync(f, 'utf8'));
 const config = lireJSON(CONFIG, {});
 if (config.accelerationOff) app.disableHardwareAcceleration();
 
-if (!app.requestSingleInstanceLock()) { app.quit(); }
+if (!BANC && !app.requestSingleInstanceLock()) { app.quit(); }
 let win = null;
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 
@@ -52,6 +55,7 @@ function creerFenetre() {
     width: 1380, height: 900, minWidth: 980, minHeight: 640, title: 'Bassin Métré Pro', backgroundColor: '#e9eeec', show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
   });
+  if (BANC) require('./tests/demarrage.js')(win, app);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
   win.once('ready-to-show', () => win.show());
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
@@ -107,5 +111,8 @@ ipcMain.handle('ouvrirDossierDonnees', () => shell.openPath(DONNEES));
 ipcMain.handle('lireConfig', () => lireJSON(CONFIG, {}));
 ipcMain.handle('ecrireConfig', (e, c) => { ecrireAtomique(CONFIG, JSON.stringify(c || {}, null, 2)); return true; });
 
-app.whenReady().then(() => { menu(); creerFenetre(); manifesteRelais(); });
+app.whenReady().then(() => {
+  require('./socle-main.js').installer({ app, ipcMain, shell, dialog, Notification, PKG: require('./package.json'), fenetre: () => BrowserWindow.getAllWindows()[0] });
+  menu(); creerFenetre(); manifesteRelais();
+});
 app.on('window-all-closed', () => app.quit());

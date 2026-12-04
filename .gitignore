@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.log
 .DS_Store
+controle-qualite.json
+controle-socle.json

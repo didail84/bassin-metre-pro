@@ -1,7 +1,7 @@
 {
   "name": "bassin-metre-pro",
   "productName": "Bassin Metre Pro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Métré, calepinage et chiffrage des bassins à bâche (EPDM, PVC, PEHD)",
   "author": "Didier Beltran",
   "license": "UNLICENSED",
@@ -13,49 +13,83 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node tests/core.test.js",
+    "test": "node tests/banc-socle.js && node tests/core.test.js && electron . --banc-essai --no-sandbox",
     "mac": "electron-builder --mac dir",
-    "win": "electron-builder --win dir --x64"
+    "win": "electron-builder --win dir --x64",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
   },
   "devDependencies": {
     "electron": "33.4.11",
-    "electron-builder": "25.1.8"
+    "electron-builder": "26.17.0"
   },
   "build": {
     "appId": "fr.didail84.bassinmetrepro",
-    "productName": "Bassin Metre Pro",
-    "copyright": "Didier Beltran",
+    "productName": "Bassin Métré Pro",
+    "artifactName": "BassinMetrePro-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "socle-main.js",
+      "package.json",
+      "app/**",
+      "build/**",
+      "relais.json"
+    ],
     "directories": {
       "output": "dist",
       "buildResources": "build"
     },
-    "files": [
-      "main.js",
-      "preload.js",
-      "package.json",
-      "app/**/*"
-    ],
     "mac": {
-      "category": "public.app-category.productivity",
-      "icon": "build/icon.png",
-      "identity": null,
       "target": [
-        "dir"
-      ]
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "minimumSystemVersion": "12.0",
+      "icon": "build/icon.png"
+    },
+    "dmg": {
+      "title": "Bassin Métré Pro ${version}"
     },
     "win": {
-      "icon": "build/icon.png",
       "target": [
-        "dir"
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
-      "signAndEditExecutable": false
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Bassin Métré Pro",
+      "installerLanguages": [
+        "fr_FR"
+      ],
+      "language": "1036"
     },
     "linux": {
-      "icon": "build/icon.png",
       "target": [
-        "dir"
+        "AppImage"
       ],
-      "category": "Office"
-    }
+      "category": "Office",
+      "icon": "build/icon.png"
+    },
+    "publish": null
   }
 }

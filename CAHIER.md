@@ -4,16 +4,17 @@ Suite **Chantier**. Dépôt : `didail84/bassin-metre-pro`.
 
 ## État au 4 décembre 2026
 
-- Version mise en ligne : **1.0.0**, telle que livrée par Didier (code du kit d’installation, sans modification).
+- Version : **1.1.0** (1.0.0 = version livrée par Didier, premier envoi).
 - Ce que fait le logiciel : Métré, calepinage de bâche et chiffrage des bassins, vue 3D.
 - Technique : Electron 33.4.11 ; page Claude construite par build_page.py ; tests : npm test (tests/core.test.js) ; kit d’installation dans kit/.
 
 ## Reste à faire
 
-- Passer au socle 2.0 (app/socle) et au contrôle qualité.
-- Mettre Electron au niveau des autres logiciels et ajouter les workflows GitHub (banc d’essai + installateurs).
+- Contrôle qualité complet (valeurs de référence recopiées à la main, cas réels) en plus des tests du moteur.
 - Export des lots « didail-lot » vers Devis Global.
 
 ## Historique
+
+- 2026-12-04 — **1.1.0** : socle 2.0 (barre d’état, Ctrl+K, base commune, assistant, profils, verrouillage, Réglages communs, plantages), banc d’essai `npm test` (tests du moteur + socle + démarrage réel), installateurs fabriqués par GitHub (electron-builder), page Claude reconstruite avec le socle.
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.

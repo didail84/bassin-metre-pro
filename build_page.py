@@ -5,7 +5,8 @@ ROOT = pathlib.Path(__file__).parent
 A = ROOT / 'app'
 css = (A / 'style.css').read_text(encoding='utf-8')
 css = re.sub(r'@font-face \{[^}]*\}\n?', '', css)  # polices : Google Fonts dans la page
-js = '\n'.join((A / n).read_text(encoding='utf-8') for n in ['core.js', 'platform.js', 'view3d.js', 'app.js'])
+css += '\n' + (A / 'socle' / 'socle.css').read_text(encoding='utf-8')
+js = '\n'.join((A / n).read_text(encoding='utf-8') for n in ['core.js', 'platform.js', 'view3d.js', 'app.js', 'socle/socle.js', 'socle/hote-bassin-metre-pro.js'])
 js = js.replace('</script>', '<\\/script>')
 page = f'''<title>Bassin Métré Pro</title>
 <meta name="claude:viewport-fit-sides" content="cover">

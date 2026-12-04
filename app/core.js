@@ -669,7 +669,7 @@
   }
 
   const api = {
-    VERSION: '1.0.0', signedArea, area, perimeter, dist, ccw, centroid, bbox, rotate, isSimple, validateContour,
+    VERSION: '1.1.0', signedArea, area, perimeter, dist, ccw, centroid, bbox, rotate, isSimple, validateContour,
     offsetPolygon, dedupe, shape, profileRings, areaAtDepth, volumeBelow, metre, minRect, chordX, calepinerAngle, calepinage,
     meilleurProduit, terrassement, equipement, debitReel, USAGES, lignesAuto, totaux, calculerTout, nouveauProjet, catalogueDefaut, normaliserProjet
   };
