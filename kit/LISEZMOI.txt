@@ -1,0 +1,51 @@
+BASSIN MÉTRÉ PRO 1.0.0
+Métré, calepinage et chiffrage des bassins à bâche (EPDM, PVC, PEHD)
+=====================================================================
+
+INSTALLER
+---------
+1. Dézippez entièrement BassinMetrePro-installation.zip (clic droit > Extraire tout).
+2. Mac : double-cliquez sur « Installer_Mac.command ».
+   Si le Mac refuse (« développeur non identifié ») : clic droit sur le
+   fichier > Ouvrir > Ouvrir.
+   Windows : double-cliquez sur « Installer_Windows.bat ».
+   Si Windows affiche « Windows a protégé votre ordinateur » :
+   Informations complémentaires > Exécuter quand même.
+3. Laissez la fenêtre travailler (5 à 15 minutes la première fois, il faut
+   Internet). L'application s'ouvre toute seule à la fin.
+   - Mac : dans Applications (ou dans le dossier Applications de votre session).
+   - Windows : raccourci « Bassin Métré Pro » sur le Bureau et dans le menu Démarrer.
+
+Aucun mot de passe administrateur n'est demandé. L'outil de construction
+(Node.js) est rangé dans votre dossier personnel.
+
+PREMIERS RÉGLAGES
+-----------------
+- Réglages > Intelligence artificielle : collez votre clé Gemini gratuite
+  (https://aistudio.google.com/app/apikey > « Create API key »).
+- Réglages > En-tête des devis : vérifiez le nom, l'adresse, ajoutez le logo.
+- Catalogue : remplacez les prix indicatifs par vos prix fournisseurs
+  (ou importez un CSV). Le bouton « Estimer les prix » demande à Gemini
+  de chercher des prix publics, marqués « Estimation IA ».
+
+OÙ SONT MES DONNÉES ?
+---------------------
+- Mac     : ~/Library/Application Support/Bassin Metre Pro/donnees.json
+- Windows : %APPDATA%\Bassin Metre Pro\donnees.json
+Une copie de secours est faite chaque jour (dossier « sauvegardes », 10 jours).
+Réglages > « Exporter une sauvegarde » crée un fichier à garder sur une clé
+USB, ou à importer dans la page Claude pour consulter vos projets au travail.
+
+Les projets du prototype 0.2 (fichiers .json) s'importent depuis
+Projets > « Importer un projet ».
+
+METTRE À JOUR
+-------------
+L'application prévient au démarrage quand une nouvelle version est publiée
+sur GitHub (didail84/bassin-metre-pro). Téléchargez le nouveau kit et relancez
+l'installation : vos projets sont conservés.
+
+IMPORTANT
+---------
+Les quantités sont des estimations. Vérifiez les cotes sur place et les
+dimensions de bâche avec le fournisseur avant toute commande.

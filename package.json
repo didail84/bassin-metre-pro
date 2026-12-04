@@ -1,0 +1,61 @@
+{
+  "name": "bassin-metre-pro",
+  "productName": "Bassin Metre Pro",
+  "version": "1.0.0",
+  "description": "Métré, calepinage et chiffrage des bassins à bâche (EPDM, PVC, PEHD)",
+  "author": "Didier Beltran",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/didail84/bassin-metre-pro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/didail84/bassin-metre-pro.git"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/core.test.js",
+    "mac": "electron-builder --mac dir",
+    "win": "electron-builder --win dir --x64"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "fr.didail84.bassinmetrepro",
+    "productName": "Bassin Metre Pro",
+    "copyright": "Didier Beltran",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "app/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": null,
+      "target": [
+        "dir"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "dir"
+      ],
+      "signAndEditExecutable": false
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "dir"
+      ],
+      "category": "Office"
+    }
+  }
+}

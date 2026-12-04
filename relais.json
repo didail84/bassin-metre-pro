@@ -1,0 +1,11 @@
+{
+  "id": "bassin-metre-pro",
+  "nom": "Bassin Métré Pro",
+  "version": "1.0.0",
+  "depot": "didail84/bassin-metre-pro",
+  "canal": "stable",
+  "kit": "BassinMetrePro-installation.zip",
+  "installeurs": { "mac": "Installer_Mac.command", "windows": "Installer_Windows.bat" },
+  "donnees": { "mac": "~/Library/Application Support/Bassin Metre Pro", "windows": "%APPDATA%\\Bassin Metre Pro", "linux": "~/.config/Bassin Metre Pro" },
+  "fiche_locale": "~/.relais/applications/bassin-metre-pro.json"
+}
