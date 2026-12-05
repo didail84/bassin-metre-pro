@@ -62,6 +62,8 @@
     return out;
   }
   const P = () => S.projets.find((p) => p.id === S.actif) || S.projets[0];
+  /* Socle 3.0 : le Carrefour lit le projet ouvert pour l'envoyer vers Roseau Gestion */
+  window.BassinMetre = { projet: () => P(), resultat: () => R };
 
   function touch(opts = {}) {
     const p = P(); if (p) p.modifie = new Date().toISOString();

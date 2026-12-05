@@ -15,6 +15,8 @@ Suite **Chantier**. Dépôt : `didail84/bassin-metre-pro`.
 
 ## Historique
 
+- 2026-12-05 — **1.2.0** : socle 3.0.0 « Le Carrefour » (réglages communs, registre et lancement des logiciels, Ctrl+Maj+K, rangement de la fenêtre, panneaux redimensionnables, dispositions, mode chantier, presse-papiers chantier, envois entre logiciels, Quoi de neuf, Prochainement, Mon idée, astuces, santé).
+
 - 2026-12-04 — **1.1.0** : socle 2.0 (barre d’état, Ctrl+K, base commune, assistant, profils, verrouillage, Réglages communs, plantages), banc d’essai `npm test` (tests du moteur + socle + démarrage réel), installateurs fabriqués par GitHub (electron-builder), page Claude reconstruite avec le socle.
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.
