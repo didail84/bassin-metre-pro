@@ -1,0 +1,15 @@
+{
+  "logiciel": "Bassin Métré Pro",
+  "bancs": [
+    "node tests/core.test.js"
+  ],
+  "mutation": {
+    "fichiers": [
+      "app/core.js"
+    ],
+    "commande": "node tests/core.test.js",
+    "mutants": 30,
+    "seuil": 0.2,
+    "objectif": 0.7
+  }
+}
