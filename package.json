@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "electron": "33.4.11",
-    "electron-builder": "26.17.0"
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "fr.didail84.bassinmetrepro",
